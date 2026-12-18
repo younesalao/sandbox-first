@@ -126,13 +126,7 @@
     .trust { padding: 56px 0 96px; }
     .trust p { text-align: center; font-size: 14px; color: var(--ink-3); margin-bottom: 32px; }
     .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 56px; }
-    .logos span {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-weight: 600; font-size: 20px; color: #a3aec0; letter-spacing: -0.02em;
-      transition: color .2s;
-    }
-    .logos span:hover { color: var(--ink-2); }
-    .logos svg { width: 22px; height: 22px; }
+    .logos img { height: 44px; width: auto; }
 
     /* Product / dashboard */
     .product { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -202,13 +196,22 @@
     /* Testimonials */
     .testimonials { background: var(--bg-soft); border-top: 1px solid var(--line); }
     .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .quote { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px; display: flex; flex-direction: column; }
+    .quote { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px; display: flex; flex-direction: column; }
     .stars { color: #f5b301; letter-spacing: 2px; font-size: 15px; margin-bottom: 16px; }
     .quote blockquote { margin: 0 0 28px; color: var(--ink); font-size: 16.5px; line-height: 1.65; flex: 1; }
     .person { display: flex; align-items: center; gap: 12px; }
     .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 15px; color: #fff; }
     .person strong { display: block; font-weight: 500; font-size: 15px; }
     .person div span { font-size: 14px; color: var(--ink-3); }
+    /* Empty testimonial slots render as placeholders until real content is added */
+    .quote .stars:empty, .quote blockquote:empty, .person strong:empty, .person div span:empty {
+      display: block; background: var(--muted); border-radius: 4px;
+    }
+    .quote .stars:empty { width: 88px; height: 14px; }
+    .quote blockquote:empty { min-height: 96px; }
+    .person strong:empty { width: 96px; height: 12px; margin-bottom: 8px; }
+    .person div span:empty { width: 72px; height: 10px; }
+    .avatar:empty { background: var(--muted); }
 
     /* Final CTA */
     .cta { text-align: center; padding: 112px 0; }
@@ -313,12 +316,12 @@
       <div class="container">
         <p>Trusted by founders, freelancers and teams at</p>
         <div class="logos">
-          <span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>Northwind</span>
-          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 20H2z"/></svg>Acme</span>
-          <span><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/></svg>Lumen</span>
-          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>Starling</span>
-          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12a9 9 0 0118 0H3z"/><path d="M3 14h18a9 9 0 01-18 0z" opacity=".5"/></svg>Halcyon</span>
-          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 13h7v7h-7z"/><path d="M13 4h7v7h-7zM4 13h7v7H4z" opacity=".45"/></svg>Quadrant</span>
+          <img src="assets/logo-placeholder.svg" alt="QBC" width="132" height="44" />
+          <img src="assets/logo-placeholder.svg" alt="QBC" width="132" height="44" />
+          <img src="assets/logo-placeholder.svg" alt="QBC" width="132" height="44" />
+          <img src="assets/logo-placeholder.svg" alt="QBC" width="132" height="44" />
+          <img src="assets/logo-placeholder.svg" alt="QBC" width="132" height="44" />
+          <img src="assets/logo-placeholder.svg" alt="QBC" width="132" height="44" />
         </div>
       </div>
     </section>
@@ -447,19 +450,19 @@
         </div>
         <div class="quotes">
           <figure class="quote">
-            <div class="stars" aria-label="5 out of 5">★★★★★</div>
-            <blockquote>“I set up forwarding for three domains during a coffee break. It just works, and I haven’t thought about it since.”</blockquote>
-            <figcaption class="person"><span class="avatar" style="background:#2fbeff">MR</span><div><strong>Maya R.</strong><span>Indie maker</span></div></figcaption>
+            <div class="stars"></div>
+            <blockquote></blockquote>
+            <figcaption class="person"><span class="avatar"></span><div><strong></strong><span></span></div></figcaption>
           </figure>
           <figure class="quote">
-            <div class="stars" aria-label="5 out of 5">★★★★★</div>
-            <blockquote>“The API let us give every customer their own email address on signup. Clean docs, zero surprises.”</blockquote>
-            <figcaption class="person"><span class="avatar" style="background:#3fab30">DK</span><div><strong>Daniel K.</strong><span>CTO, SaaS startup</span></div></figcaption>
+            <div class="stars"></div>
+            <blockquote></blockquote>
+            <figcaption class="person"><span class="avatar"></span><div><strong></strong><span></span></div></figcaption>
           </figure>
           <figure class="quote">
-            <div class="stars" aria-label="5 out of 5">★★★★★</div>
-            <blockquote>“Knowing they don’t read or sell our mail was the deciding factor. The catch-all has saved us more than once.”</blockquote>
-            <figcaption class="person"><span class="avatar" style="background:#868e96">SL</span><div><strong>Sofia L.</strong><span>Agency owner</span></div></figcaption>
+            <div class="stars"></div>
+            <blockquote></blockquote>
+            <figcaption class="person"><span class="avatar"></span><div><strong></strong><span></span></div></figcaption>
           </figure>
         </div>
       </div>
