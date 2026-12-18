@@ -69,8 +69,6 @@
     .btn:focus-visible { outline: 3px solid var(--sky-100); outline-offset: 2px; }
     .btn-primary { background: var(--green); color: #fff; }
     .btn-primary:hover { background: var(--green-600); }
-    .btn-secondary { background: var(--muted); color: var(--ink-2); border-color: var(--line-strong); border-radius: 6px; }
-    .btn-secondary:hover { background: #e7e9eb; color: var(--ink); }
     .btn-sm { padding: 9px 16px; font-size: 15px; }
 
     /* Nav */
@@ -103,9 +101,8 @@
     }
     .pill b { background: var(--sky-50); color: var(--sky-600); font-weight: 600; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
     .hero h1 span { color: var(--sky); }
-    .hero .lead { max-width: 600px; margin: 24px auto 40px; }
-    .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .hero-note { margin-top: 20px; font-size: 14px; color: var(--ink-3); display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .hero .lead { max-width: 600px; margin: 24px auto 0; }
+    .hero-note { margin-top: 28px; font-size: 14px; color: var(--ink-3); display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
     .hero-note span { display: inline-flex; align-items: center; gap: 6px; }
     .check { width: 16px; height: 16px; color: var(--green); flex: none; }
 
@@ -216,7 +213,7 @@
     /* Final CTA */
     .cta { text-align: center; padding: 112px 0; }
     .cta h2 { margin-bottom: 16px; }
-    .cta p { font-size: 18px; margin-bottom: 36px; }
+    .cta p { font-size: 18px; }
 
     /* Footer */
     footer { border-top: 1px solid var(--line); padding: 64px 0 40px; font-size: 15px; }
@@ -241,7 +238,6 @@
     @media (max-width: 640px) {
       section { padding: 80px 0; }
       .hero { padding: 64px 0 48px; }
-      .nav-cta .login { display: none; }
       .flow { grid-template-columns: 1fr; }
       .flow-arrow { justify-content: center; transform: rotate(90deg); }
       .features-grid, .quotes { grid-template-columns: 1fr; }
@@ -277,7 +273,6 @@
       </nav>
       <div class="nav-cta">
         <a href="https://app.improvmx.com/login" class="login">Log in</a>
-        <a href="https://app.improvmx.com/signup" class="btn btn-primary btn-sm">Get Started Free</a>
       </div>
     </div>
   </header>
@@ -289,12 +284,6 @@
         <a href="#features" class="pill"><b>New</b> Send email from your custom domain via SMTP</a>
         <h1>Email forwarding,<br /><span>made effortless.</span></h1>
         <p class="lead">Get a professional address on your own domain in minutes. A generous free tier, infrastructure you can rely on, and privacy built in from day one.</p>
-        <div class="hero-ctas">
-          <a href="https://app.improvmx.com/signup" class="btn btn-primary">Get Started Free
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-          </a>
-          <a href="https://cal.com/matthewtse/improvmx-enterprise-call" class="btn btn-secondary">Schedule Demo</a>
-        </div>
         <div class="hero-note">
           <span><svg class="check"><use href="#i-check"/></svg>Free forever plan</span>
           <span><svg class="check"><use href="#i-check"/></svg>No credit card required</span>
@@ -473,10 +462,6 @@
       <div class="container">
         <h2>Your domain deserves a real inbox.</h2>
         <p>Start forwarding in two minutes. Free forever for your first domain.</p>
-        <div class="hero-ctas">
-          <a href="https://app.improvmx.com/signup" class="btn btn-primary">Get Started Free</a>
-          <a href="https://cal.com/matthewtse/improvmx-enterprise-call" class="btn btn-secondary">Schedule Demo</a>
-        </div>
       </div>
     </section>
   </main>
