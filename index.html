@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ImprovMX — Effortless email forwarding for your domain</title>
+  <meta name="description" content="Forward email from your custom domain in minutes. Generous free tier, reliable infrastructure, and privacy by default." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky: #1fa2ff;
+      --sky-600: #0b87e0;
+      --sky-50: #eef8ff;
+      --sky-100: #d9efff;
+      --green: #2bc46a;
+      --green-600: #22a65a;
+      --ink: #142033;
+      --ink-2: #4a5872;
+      --ink-3: #8592a8;
+      --line: #e7edf4;
+      --bg: #ffffff;
+      --bg-soft: #f7fafd;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --shadow: 0 1px 2px rgba(20, 32, 51, .04), 0 8px 24px rgba(20, 32, 51, .06);
+      --shadow-lg: 0 2px 4px rgba(20, 32, 51, .04), 0 24px 60px rgba(20, 32, 51, .10);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    section { padding: 112px 0; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--sky-600);
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 700; }
+    h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 600; }
+    h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+    p { margin: 0; color: var(--ink-2); }
+    .lead { font-size: 19px; color: var(--ink-2); }
+    .section-head { max-width: 640px; margin: 0 auto 64px; text-align: center; }
+    .section-head p { margin-top: 16px; font-size: 18px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font: inherit; font-weight: 500; font-size: 16px;
+      padding: 14px 24px; border-radius: 10px; border: 1px solid transparent;
+      cursor: pointer; transition: background .15s, box-shadow .15s, transform .15s, border-color .15s;
+    }
+    .btn:focus-visible { outline: 3px solid var(--sky-100); outline-offset: 2px; }
+    .btn-primary { background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(43, 196, 106, .28); }
+    .btn-primary:hover { background: var(--green-600); transform: translateY(-1px); }
+    .btn-secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn-secondary:hover { border-color: var(--sky); color: var(--sky-600); }
+    .btn-sm { padding: 9px 16px; font-size: 15px; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 255, 255, .85); backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid transparent; transition: border-color .2s;
+    }
+    .nav.scrolled { border-bottom-color: var(--line); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .logo-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--sky); display: grid; place-items: center; }
+    .nav-links { display: flex; gap: 32px; font-size: 15px; color: var(--ink-2); }
+    .nav-links a:hover { color: var(--sky-600); }
+    .nav-cta { display: flex; align-items: center; gap: 20px; font-size: 15px; }
+    .nav-cta .login { color: var(--ink-2); }
+    .nav-cta .login:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 96px 0 72px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -40% -10% auto; height: 640px; z-index: -1;
+      background: radial-gradient(ellipse at center, var(--sky-50) 0%, rgba(238, 248, 255, 0) 65%);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px 6px 6px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--ink-2);
+      margin-bottom: 28px;
+    }
+    .pill b { background: var(--sky-50); color: var(--sky-600); font-weight: 600; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+    .hero h1 span { color: var(--sky); }
+    .hero .lead { max-width: 600px; margin: 24px auto 40px; }
+    .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-note { margin-top: 20px; font-size: 14px; color: var(--ink-3); display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .hero-note span { display: inline-flex; align-items: center; gap: 6px; }
+    .check { width: 16px; height: 16px; color: var(--green); flex: none; }
+
+    /* Forwarding visual */
+    .flow {
+      margin: 72px auto 0; max-width: 760px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;
+    }
+    .flow-card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px 20px; text-align: left; box-shadow: var(--shadow);
+    }
+    .flow-card small { display: block; font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+    .flow-card strong { font-weight: 500; font-size: 16px; }
+    .flow-arrow { display: flex; align-items: center; gap: 8px; color: var(--sky); font-size: 13px; font-weight: 500; }
+    .flow-arrow .line { width: 56px; height: 2px; background: linear-gradient(90deg, var(--sky-100), var(--sky)); border-radius: 2px; }
+
+    /* Logos */
+    .trust { padding: 56px 0 96px; }
+    .trust p { text-align: center; font-size: 14px; color: var(--ink-3); margin-bottom: 32px; }
+    .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 56px; }
+    .logos span {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 600; font-size: 20px; color: #a3aec0; letter-spacing: -0.02em;
+      transition: color .2s;
+    }
+    .logos span:hover { color: var(--ink-2); }
+    .logos svg { width: 22px; height: 22px; }
+
+    /* Product / dashboard */
+    .product { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .product-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+    .product-copy h2 { margin-bottom: 20px; }
+    .product-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 16px; }
+    .product-list li { display: flex; gap: 12px; color: var(--ink-2); }
+    .product-list li strong { color: var(--ink); font-weight: 500; }
+
+    .dash {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .dash-top { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #e5e9f0; }
+    .dash-url { margin-left: 12px; font-size: 12px; color: var(--ink-3); background: var(--bg-soft); padding: 4px 12px; border-radius: 6px; }
+    .dash-body { padding: 28px; }
+    .dash-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .dash-domain { display: flex; align-items: center; gap: 12px; }
+    .dash-domain strong { font-size: 18px; font-weight: 600; }
+    .badge { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #e8f8ef; color: var(--green-600); display: inline-flex; align-items: center; gap: 6px; }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .alias-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .alias-table th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding: 0 0 12px; }
+    .alias-table td { padding: 14px 0; border-top: 1px solid var(--line); }
+    .alias-table td:first-child { font-weight: 500; }
+    .alias-table .arrow { color: var(--sky); padding: 0 12px; }
+    .alias-table .muted { color: var(--ink-2); }
+    .add-row { display: flex; gap: 10px; margin-top: 20px; }
+    .input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 14px; color: var(--ink-3); background: #fff; }
+
+    /* Features */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .feature {
+      min-width: 0; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .feature:hover { border-color: var(--sky-100); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .feature .icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--sky-50); color: var(--sky);
+      display: grid; place-items: center; margin-bottom: 20px;
+    }
+    .feature .icon svg { width: 22px; height: 22px; }
+    .feature h3 { margin-bottom: 10px; }
+    .feature p { font-size: 15.5px; }
+    .feature code {
+      display: block; margin-top: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--ink-2);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Privacy */
+    .privacy { padding: 0 0 112px; }
+    .privacy-card {
+      border-radius: 28px; padding: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+      background: linear-gradient(160deg, var(--sky-50) 0%, #fff 70%);
+      border: 1px solid var(--sky-100);
+    }
+    .shield { width: 56px; height: 56px; border-radius: 16px; background: var(--sky); color: #fff; display: grid; place-items: center; margin-bottom: 24px; }
+    .privacy-card h2 { margin-bottom: 20px; }
+    .promises { display: grid; gap: 16px; }
+    .promise { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; display: flex; gap: 16px; }
+    .promise .no { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--sky-50); color: var(--sky-600); display: grid; place-items: center; }
+    .promise h3 { font-size: 17px; margin-bottom: 4px; }
+    .promise p { font-size: 15px; }
+
+    /* Testimonials */
+    .testimonials { background: var(--bg-soft); border-top: 1px solid var(--line); }
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .quote { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px; display: flex; flex-direction: column; }
+    .stars { color: #f5b301; letter-spacing: 2px; font-size: 15px; margin-bottom: 16px; }
+    .quote blockquote { margin: 0 0 28px; color: var(--ink); font-size: 16.5px; line-height: 1.65; flex: 1; }
+    .person { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 15px; color: #fff; }
+    .person strong { display: block; font-weight: 500; font-size: 15px; }
+    .person div span { font-size: 14px; color: var(--ink-3); }
+
+    /* Final CTA */
+    .cta { text-align: center; padding: 112px 0; }
+    .cta h2 { margin-bottom: 16px; }
+    .cta p { font-size: 18px; margin-bottom: 36px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 64px 0 40px; font-size: 15px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+    .footer-grid p { margin-top: 16px; max-width: 300px; font-size: 15px; }
+    .footer-col h4 { margin: 0 0 16px; font-size: 13px; font-weight: 600; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .footer-col a { color: var(--ink-2); }
+    .footer-col a:hover { color: var(--sky-600); }
+    .footer-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--ink-3); font-size: 14px; flex-wrap: wrap; gap: 12px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .product-grid, .privacy-card { grid-template-columns: 1fr; gap: 48px; }
+      .privacy-card { padding: 48px 32px; }
+      .features-grid, .quotes { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 80px 0; }
+      .hero { padding: 64px 0 48px; }
+      .nav-cta .login { display: none; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-arrow { justify-content: center; transform: rotate(90deg); }
+      .features-grid, .quotes { grid-template-columns: 1fr; }
+      .dash-body { padding: 20px; }
+      .alias-table .hide-sm { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo" aria-label="ImprovMX home">
+        <span class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+        </span>
+        ImprovMX
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#docs">Docs</a>
+        <a href="#blog">Blog</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#login" class="login">Log in</a>
+        <a href="#signup" class="btn btn-primary btn-sm">Get Started Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <a href="#features" class="pill"><b>New</b> Send email from your custom domain via SMTP</a>
+        <h1>Email forwarding,<br /><span>made effortless.</span></h1>
+        <p class="lead">Get a professional address on your own domain in minutes. A generous free tier, infrastructure you can rely on, and privacy built in from day one.</p>
+        <div class="hero-ctas">
+          <a href="#signup" class="btn btn-primary">Get Started Free
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a href="#demo" class="btn btn-secondary">Schedule Demo</a>
+        </div>
+        <div class="hero-note">
+          <span><svg class="check"><use href="#i-check"/></svg>Free forever plan</span>
+          <span><svg class="check"><use href="#i-check"/></svg>No credit card required</span>
+          <span><svg class="check"><use href="#i-check"/></svg>Set up in 2 minutes</span>
+        </div>
+
+        <div class="flow" aria-label="Example: hello@yourbrand.com forwards to your existing inbox">
+          <div class="flow-card"><small>Your domain</small><strong>hello@yourbrand.com</strong></div>
+          <div class="flow-arrow"><span class="line"></span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </div>
+          <div class="flow-card"><small>Your inbox</small><strong>you@gmail.com</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust (placeholder company names) -->
+    <section class="trust" aria-label="Trusted by">
+      <div class="container">
+        <p>Trusted by founders, freelancers and teams at</p>
+        <div class="logos">
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>Northwind</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 20H2z"/></svg>Acme</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/></svg>Lumen</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>Starling</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12a9 9 0 0118 0H3z"/><path d="M3 14h18a9 9 0 01-18 0z" opacity=".5"/></svg>Halcyon</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 13h7v7h-7z"/><path d="M13 4h7v7h-7zM4 13h7v7H4z" opacity=".45"/></svg>Quadrant</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product -->
+    <section class="product" id="product">
+      <div class="container product-grid">
+        <div class="product-copy">
+          <span class="eyebrow">The dashboard</span>
+          <h2>Everything you need. Nothing you don’t.</h2>
+          <p class="lead">Add your domain, point two DNS records, create aliases. That’s it. No bloated settings, no learning curve — just a clean screen that does exactly what you expect.</p>
+          <ul class="product-list">
+            <li><svg class="check"><use href="#i-check"/></svg><span><strong>One screen per domain.</strong> All your aliases at a glance.</span></li>
+            <li><svg class="check"><use href="#i-check"/></svg><span><strong>Guided DNS setup.</strong> We check your records and tell you when you’re live.</span></li>
+            <li><svg class="check"><use href="#i-check"/></svg><span><strong>Changes apply instantly.</strong> No waiting, no propagation guesswork.</span></li>
+          </ul>
+        </div>
+
+        <div class="dash" role="img" aria-label="ImprovMX dashboard showing aliases for yourbrand.com">
+          <div class="dash-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="dash-url">app.improvmx.com/domains/yourbrand.com</span>
+          </div>
+          <div class="dash-body">
+            <div class="dash-head">
+              <div class="dash-domain"><strong>yourbrand.com</strong><span class="badge">Email forwarding active</span></div>
+            </div>
+            <table class="alias-table">
+              <thead><tr><th>Alias</th><th></th><th>Forwards to</th></tr></thead>
+              <tbody>
+                <tr><td>hello@</td><td class="arrow">→</td><td class="muted">you@gmail.com</td></tr>
+                <tr><td>billing@</td><td class="arrow">→</td><td class="muted">finance@company.io <span class="hide-sm">+1</span></td></tr>
+                <tr><td>jobs@</td><td class="arrow">→</td><td class="muted">hiring@company.io</td></tr>
+                <tr><td>*@ <span style="color:var(--ink-3);font-weight:400">catch-all</span></td><td class="arrow">→</td><td class="muted">you@gmail.com</td></tr>
+              </tbody>
+            </table>
+            <div class="add-row">
+              <div class="input">new-alias@yourbrand.com</div>
+              <span class="btn btn-primary btn-sm">Add alias</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Features</span>
+          <h2>Simple on the surface. Powerful underneath.</h2>
+          <p>Everything you need to run email on your domain, without running a mail server.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+            <h3>Send from your domain</h3>
+            <p>Reply as hello@yourbrand.com right from Gmail, Outlook or any client using our SMTP credentials.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <h3>Fast, reliable forwarding</h3>
+            <p>Redundant infrastructure delivers your mail in seconds, with automatic retries if a destination is down.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 00-1.2-2.8L3 3"/><path d="M15 9l6-6"/></svg></div>
+            <h3>Catch-all &amp; routing rules</h3>
+            <p>Never miss a message sent to a typo. Route by alias, wildcard or regex to exactly the right inbox.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M16 3.1a4 4 0 010 7.8"/><path d="M21 21v-2a4 4 0 00-3-3.9"/></svg></div>
+            <h3>Multiple destinations</h3>
+            <p>Send one alias to several people at once — perfect for support@, sales@ or a shared team inbox.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+            <h3>Email logs</h3>
+            <p>See every delivery, bounce and spam decision in real time, so you always know where a message went.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg></div>
+            <h3>Developer API</h3>
+            <p>Automate domains, aliases and logs with a clean REST API. Provision email for every customer.</p>
+            <code>POST /v3/domains/yourbrand.com/aliases</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="privacy" id="privacy">
+      <div class="container">
+        <div class="privacy-card">
+          <div>
+            <div class="shield">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <span class="eyebrow">Privacy first</span>
+            <h2>Your email is yours. Period.</h2>
+            <p class="lead">We pass your messages along and get out of the way. We don’t store their content, we don’t read them, and we never sell what we know about you.</p>
+          </div>
+          <div class="promises">
+            <div class="promise">
+              <span class="no"><svg width="16" height="16"><use href="#i-check"/></svg></span>
+              <div><h3>We don’t read your emails</h3><p>Messages are relayed, not stored. No humans, no ad-targeting, no content mining.</p></div>
+            </div>
+            <div class="promise">
+              <span class="no"><svg width="16" height="16"><use href="#i-check"/></svg></span>
+              <div><h3>We don’t sell your data</h3><p>Our business is subscriptions, not your information. It never leaves our hands.</p></div>
+            </div>
+            <div class="promise">
+              <span class="no"><svg width="16" height="16"><use href="#i-check"/></svg></span>
+              <div><h3>Encrypted in transit</h3><p>TLS on every hop, with SPF, DKIM and SRS handled for you.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials (sample copy) -->
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Testimonials</span>
+          <h2>Loved by people who’d rather not think about email</h2>
+        </div>
+        <div class="quotes">
+          <figure class="quote">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>“I set up forwarding for three domains during a coffee break. It just works, and I haven’t thought about it since.”</blockquote>
+            <figcaption class="person"><span class="avatar" style="background:#1fa2ff">MR</span><div><strong>Maya R.</strong><span>Indie maker</span></div></figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>“The API let us give every customer their own email address on signup. Clean docs, zero surprises.”</blockquote>
+            <figcaption class="person"><span class="avatar" style="background:#2bc46a">DK</span><div><strong>Daniel K.</strong><span>CTO, SaaS startup</span></div></figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>“Knowing they don’t read or sell our mail was the deciding factor. The catch-all has saved us more than once.”</blockquote>
+            <figcaption class="person"><span class="avatar" style="background:#7c8cf8">SL</span><div><strong>Sofia L.</strong><span>Agency owner</span></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta" id="signup">
+      <div class="container">
+        <h2>Your domain deserves a real inbox.</h2>
+        <p>Start forwarding in two minutes. Free forever for your first domain.</p>
+        <div class="hero-ctas">
+          <a href="#signup" class="btn btn-primary">Get Started Free</a>
+          <a href="#demo" class="btn btn-secondary">Schedule Demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="logo">
+            <span class="logo-mark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+            </span>
+            ImprovMX
+          </a>
+          <p>Effortless email forwarding for your custom domain.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul><li><a href="#pricing">Pricing</a></li><li><a href="#features">Features</a></li><li><a href="#docs">Docs</a></li><li><a href="#docs">API</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul><li><a href="#about">About</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul><li><a href="#terms">Terms</a></li><li><a href="#privacy-policy">Privacy</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ImprovMX. All rights reserved.</span>
+        <span class="status">All systems operational</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  </script>
+</body>
+</html>
